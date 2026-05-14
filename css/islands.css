@@ -1,0 +1,233 @@
+/* ============================================
+   3D ISLAND SYSTEM — Containers & Animations
+   ============================================ */
+
+/* ── Island Wrapper (perspective container) ── */
+.island-wrapper {
+  perspective: var(--perspective);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Island Base ── */
+.island {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  box-shadow: var(--shadow-island);
+  transform-style: preserve-3d;
+  transform: 
+    rotateX(var(--island-tilt-x)) 
+    rotateY(var(--island-tilt-y)) 
+    translateY(0);
+  transition: transform 0.6s var(--reveal-ease), box-shadow 0.6s ease;
+  will-change: transform;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.island::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.06) 0%,
+    transparent 50%,
+    rgba(244, 160, 160, 0.04) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Island underside (3D depth) */
+.island::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 8px;
+  right: 8px;
+  height: 12px;
+  background: linear-gradient(
+    to bottom,
+    var(--cream-dark),
+    rgba(180, 140, 100, 0.25)
+  );
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  transform: translateZ(-1px);
+  filter: blur(1px);
+}
+
+.island:hover {
+  transform: 
+    rotateX(calc(var(--island-tilt-x) - 2deg)) 
+    rotateY(calc(var(--island-tilt-y) + 2deg)) 
+    translateY(-8px);
+  box-shadow:
+    0 30px 80px rgba(180, 120, 80, 0.22),
+    0 50px 120px rgba(180, 120, 80, 0.12);
+}
+
+/* ── Flat island variant (no perspective tilt) ── */
+.island--flat {
+  transform: rotateX(0) rotateY(0) translateY(0);
+}
+
+.island--flat:hover {
+  transform: rotateX(0) rotateY(0) translateY(-8px);
+}
+
+/* ── Island Color Themes ── */
+.island--peach {
+  background: linear-gradient(135deg, var(--white) 60%, var(--peach-light) 100%);
+}
+.island--blush {
+  background: linear-gradient(135deg, var(--white) 60%, var(--blush-light) 100%);
+}
+.island--sage {
+  background: linear-gradient(135deg, var(--white) 60%, var(--sage-light) 100%);
+}
+.island--lavender {
+  background: linear-gradient(135deg, var(--white) 60%, var(--lavender-light) 100%);
+}
+.island--golden {
+  background: linear-gradient(135deg, var(--white) 70%, rgba(255, 215, 0, 0.12) 100%);
+}
+
+/* ── Floating Animation ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(calc(var(--float-distance) * -1)); }
+}
+
+@keyframes float-island {
+  0%, 100% { 
+    transform: rotateX(var(--island-tilt-x)) rotateY(var(--island-tilt-y)) translateY(0); 
+  }
+  50% { 
+    transform: rotateX(var(--island-tilt-x)) rotateY(var(--island-tilt-y)) translateY(-12px); 
+  }
+}
+
+.float {
+  animation: float var(--float-duration) ease-in-out infinite;
+}
+
+.float-delay-1 { animation-delay: 0.5s; }
+.float-delay-2 { animation-delay: 1s; }
+.float-delay-3 { animation-delay: 1.5s; }
+.float-delay-4 { animation-delay: 2s; }
+.float-delay-5 { animation-delay: 2.5s; }
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 
+    opacity var(--reveal-duration) var(--reveal-ease),
+    transform var(--reveal-duration) var(--reveal-ease);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* ── Bridge Connector Between Islands ── */
+.bridge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-lg) 0;
+  position: relative;
+  z-index: 0;
+}
+
+.bridge-line {
+  width: 3px;
+  height: 80px;
+  background: linear-gradient(
+    to bottom,
+    var(--peach),
+    var(--blush-light),
+    var(--lavender-light)
+  );
+  border-radius: var(--radius-pill);
+  position: relative;
+}
+
+.bridge-line::before,
+.bridge-line::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-circle);
+  background: var(--peach);
+  box-shadow: var(--shadow-glow-peach);
+}
+
+.bridge-line::before { top: -6px; }
+.bridge-line::after  { bottom: -6px; }
+
+/* ── Glowing orb decoration ── */
+.glow-orb {
+  position: absolute;
+  border-radius: var(--radius-circle);
+  pointer-events: none;
+  filter: blur(40px);
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.glow-orb--peach {
+  background: var(--peach);
+}
+.glow-orb--blush {
+  background: var(--blush);
+}
+.glow-orb--sage {
+  background: var(--sage);
+}
+.glow-orb--golden {
+  background: var(--golden);
+}
+.glow-orb--lavender {
+  background: var(--lavender);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .island {
+    --island-tilt-x: 0deg;
+    --island-tilt-y: 0deg;
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .island:hover {
+    transform: translateY(-6px);
+  }
+
+  .island::after {
+    display: none;
+  }
+
+  .bridge-line {
+    height: 50px;
+  }
+}

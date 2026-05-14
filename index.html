@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A whimsical 3D isometric guide to building a deeply romantic website — a miniature world of floating islands, glowing tools, and heartfelt content.">
+  <title>✨ The Floating Islands — A Romantic Website Guide</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/islands.css">
+  <link rel="stylesheet" href="css/island-features.css">
+  <link rel="stylesheet" href="css/island-workshop.css">
+  <link rel="stylesheet" href="css/island-pipeline.css">
+  <link rel="stylesheet" href="css/island-greenhouse.css">
+  <link rel="stylesheet" href="css/island-fountain.css">
+
+  <!-- Favicon (heart emoji) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+
+  <style>
+    /* Particle canvas (fullscreen overlay) */
+    #particles-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ═══════════════════════════════════
+       SPLASH / PASSWORD GATE
+       ═══════════════════════════════════ */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(160deg, #FDE2E4 0%, #FFF8F0 40%, #FAD2CF 100%);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22,1,0.36,1);
+      overflow: hidden;
+    }
+
+    #splash.hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    /* floating hearts behind splash */
+    #splash::before {
+      content: '💕 💗 🌸 ✨ 🤍 💫 🌸 💕';
+      position: absolute;
+      top: -10%;
+      font-size: 1.4rem;
+      letter-spacing: 2.5rem;
+      opacity: 0.18;
+      animation: splash-drift 8s ease-in-out infinite alternate;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes splash-drift {
+      from { transform: translateX(-20px) translateY(0); }
+      to   { transform: translateX(20px) translateY(20px); }
+    }
+
+    .splash-emoji-ring {
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+      animation: splash-spin 6s ease-in-out infinite;
+      display: block;
+      line-height: 1;
+    }
+
+    @keyframes splash-spin {
+      0%, 100% { transform: rotate(-8deg) scale(1); }
+      50%      { transform: rotate(8deg) scale(1.08); }
+    }
+
+    .splash-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: #3D2C2E;
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+    }
+
+    .splash-title span {
+      background: linear-gradient(135deg, #F4A0A0, #FFCBA4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .splash-subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: #9C8385;
+      margin-bottom: 2.5rem;
+    }
+
+    .splash-lock-box {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.5rem;
+      box-shadow:
+        0 8px 30px rgba(180,120,80,0.14),
+        0 2px 8px rgba(180,120,80,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      max-width: 340px;
+      width: 90%;
+      position: relative;
+    }
+
+    .splash-lock-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, #FCDADA, #F4A0A0);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 0 24px rgba(244,160,160,0.4);
+      animation: lock-pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes lock-pulse {
+      0%, 100% { box-shadow: 0 0 16px rgba(244,160,160,0.3); transform: scale(1); }
+      50%      { box-shadow: 0 0 32px rgba(244,160,160,0.6); transform: scale(1.06); }
+    }
+
+    .splash-hint {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      color: #9C8385;
+    }
+
+    .splash-input-wrap {
+      width: 100%;
+      position: relative;
+    }
+
+    #splash-input {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border: 2px solid #FFE0C4;
+      border-radius: 100px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      color: #3D2C2E;
+      background: #FFF8F0;
+      outline: none;
+      text-align: center;
+      letter-spacing: 0.15em;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #splash-input:focus {
+      border-color: #F4A0A0;
+      box-shadow: 0 0 0 4px rgba(244,160,160,0.15);
+    }
+
+    #splash-input.shake {
+      animation: input-shake 0.4s ease;
+      border-color: #F4A0A0;
+    }
+
+    @keyframes input-shake {
+      0%, 100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-5px); }
+      80%      { transform: translateX(5px); }
+    }
+
+    #splash-btn {
+      width: 100%;
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, #F4A0A0, #FFCBA4);
+      border: none;
+      border-radius: 100px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 18px rgba(244,160,160,0.4);
+      letter-spacing: 0.03em;
+    }
+
+    #splash-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(244,160,160,0.5);
+    }
+
+    #splash-btn:active {
+      transform: translateY(0);
+    }
+
+    .splash-skip {
+      margin-top: 1.5rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      color: #C3B1E1;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .splash-skip:hover { color: #9C8385; }
+
+    /* ═══════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      background: rgba(255, 248, 240, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 203, 164, 0.2);
+      transition: box-shadow 0.4s ease;
+    }
+
+    .nav.scrolled {
+      box-shadow: 0 4px 20px rgba(180, 120, 80, 0.1);
+    }
+
+    .nav-link {
+      font-family: var(--font-body);
+      font-size: var(--fs-small);
+      font-weight: 500;
+      color: var(--text-medium);
+      text-decoration: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-pill);
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: var(--peach-light);
+      color: var(--text-dark);
+    }
+
+    .nav-logo {
+      font-family: var(--font-handwritten);
+      font-size: 1.2rem;
+      color: var(--blush);
+      margin-right: auto;
+      white-space: nowrap;
+    }
+
+    /* ═══════════════════════════════════
+       SCROLL-SPY SIDE DOTS
+       ═══════════════════════════════════ */
+    .side-dots {
+      position: fixed;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .side-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(244,160,160,0.25);
+      border: 2px solid rgba(244,160,160,0.4);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .side-dot:hover, .side-dot.active {
+      background: var(--blush);
+      border-color: var(--blush);
+      transform: scale(1.3);
+      box-shadow: 0 0 10px rgba(244,160,160,0.5);
+    }
+
+    .side-dot::after {
+      content: attr(data-label);
+      position: absolute;
+      right: calc(100% + 10px);
+      top: 50%;
+      transform: translateY(-50%) translateX(4px);
+      background: var(--text-dark);
+      color: var(--cream);
+      font-size: 0.7rem;
+      font-family: var(--font-body);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .side-dot:hover::after {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* ═══════════════════════════════════
+       HERO FLOATING DECORATION
+       ═══════════════════════════════════ */
+    .hero-scene {
+      position: relative;
+      height: 200px;
+      width: 100%;
+      max-width: 580px;
+      margin: 2rem auto 0;
+      pointer-events: none;
+    }
+
+    .hero-float-obj {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      font-size: 1.8rem;
+      animation: float var(--float-duration) ease-in-out infinite;
+      box-shadow: var(--shadow-object);
+    }
+
+    .hfo-1 {
+      width: 70px; height: 70px;
+      background: linear-gradient(135deg, var(--peach-light), var(--peach));
+      top: 20px; left: 10%;
+      --float-duration: 3.8s;
+      animation-delay: 0s;
+    }
+
+    .hfo-2 {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--blush-light), var(--blush));
+      top: 60px; left: 38%;
+      --float-duration: 4.5s;
+      animation-delay: 0.8s;
+      border-radius: 50%;
+    }
+
+    .hfo-3 {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--sage-light), var(--sage));
+      top: 15px; right: 12%;
+      --float-duration: 3.5s;
+      animation-delay: 1.4s;
+      border-radius: 50% 30% 50% 30%;
+    }
+
+    .hfo-4 {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--lavender-light), var(--lavender));
+      top: 110px; left: 22%;
+      --float-duration: 5s;
+      animation-delay: 0.4s;
+    }
+
+    .hfo-5 {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(255,215,0,0.25), rgba(255,215,0,0.55));
+      top: 100px; right: 25%;
+      --float-duration: 4.2s;
+      animation-delay: 1.8s;
+      border-radius: 50%;
+    }
+
+    /* ═══════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════ */
+    .footer {
+      text-align: center;
+      padding: var(--space-xl) var(--content-padding) var(--space-lg);
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-heart {
+      font-size: 2rem;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15%      { transform: scale(1.15); }
+      30%      { transform: scale(1); }
+      45%      { transform: scale(1.1); }
+    }
+
+    .footer-text {
+      font-family: var(--font-handwritten);
+      font-size: var(--fs-accent);
+      color: var(--text-light);
+      margin-top: var(--space-sm);
+    }
+
+    /* Ambient orb decorations */
+    .orb-1 { width: 300px; height: 300px; top: 10%;  right: -5%; }
+    .orb-2 { width: 250px; height: 250px; top: 35%;  left: -8%; }
+    .orb-3 { width: 200px; height: 200px; top: 60%;  right: 5%; }
+    .orb-4 { width: 280px; height: 280px; top: 80%;  left: -3%; }
+
+    @media (max-width: 768px) {
+      .nav { padding: 0.75rem 1rem; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+      .nav-logo { width: 100%; text-align: center; margin-right: 0; margin-bottom: 0.25rem; }
+      .nav-link { font-size: 0.75rem; padding: 0.3rem 0.6rem; }
+      .side-dots { display: none; }
+      .hero-scene { height: 140px; }
+      .hfo-1, .hfo-3 { width: 50px; height: 50px; font-size: 1.3rem; }
+      .hfo-2, .hfo-5 { width: 40px; height: 40px; font-size: 1.1rem; }
+      .hfo-4 { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       SPLASH / PASSWORD GATE
+       ═══════════════════════════════════════════ -->
+  <div id="splash" role="dialog" aria-modal="true" aria-label="Welcome gate">
+    <span class="splash-emoji-ring" aria-hidden="true">💌</span>
+    <h1 class="splash-title">Something <span>special</span> awaits</h1>
+    <p class="splash-subtitle">built just for you, with all my love ✨</p>
+    <div class="splash-lock-box">
+      <div class="splash-lock-icon" aria-hidden="true">🔐</div>
+      <p class="splash-hint">Enter the password to unlock your surprise</p>
+      <div class="splash-input-wrap">
+        <input
+          id="splash-input"
+          type="password"
+          placeholder="your secret word…"
+          aria-label="Password"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+      <button id="splash-btn">Open with love 💕</button>
+    </div>
+    <span class="splash-skip" id="splash-skip" role="button" tabindex="0">skip for now (developer mode)</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PARTICLE CANVAS (fullscreen floating layer)
+       ═══════════════════════════════════════════ -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════════
+       AMBIENT GLOW ORBS
+       ═══════════════════════════════════════════ -->
+  <div class="glow-orb glow-orb--peach orb-1" aria-hidden="true"></div>
+  <div class="glow-orb glow-orb--lavender orb-2" aria-hidden="true"></div>
+  <div class="glow-orb glow-orb--sage orb-3" aria-hidden="true"></div>
+  <div class="glow-orb glow-orb--blush orb-4" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+       SCROLL-SPY SIDE DOTS
+       ═══════════════════════════════════════════ -->
+  <nav class="side-dots" aria-label="Page sections">
+    <div class="side-dot" data-target="hero"     data-label="Welcome"></div>
+    <div class="side-dot" data-target="features" data-label="Features"></div>
+    <div class="side-dot" data-target="workshop" data-label="Workshop"></div>
+    <div class="side-dot" data-target="pipeline" data-label="Roadmap"></div>
+    <div class="side-dot" data-target="greenhouse" data-label="Greenhouse"></div>
+    <div class="side-dot" data-target="fountain" data-label="Fountain"></div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════════ -->
+  <nav class="nav" id="main-nav" aria-label="Main Navigation">
+    <span class="nav-logo">✨ Floating Islands</span>
+    <a class="nav-link" href="#features">Features</a>
+    <a class="nav-link" href="#workshop">Workshop</a>
+    <a class="nav-link" href="#pipeline">Roadmap</a>
+    <a class="nav-link" href="#greenhouse">Ethics</a>
+    <a class="nav-link" href="#fountain">Content</a>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO SECTION
+       ═══════════════════════════════════════════ -->
+  <header class="hero" id="hero">
+    <div class="reveal">
+      <h1 class="hero-title">
+        Welcome to Our<br>
+        <span class="highlight">Floating World</span>
+      </h1>
+      <p class="hero-subtitle">A tiny corner of the internet, built just for us…</p>
+      <p style="color: var(--text-light); font-size: var(--fs-small); max-width: 520px; margin: 0 auto; line-height: 1.7;">
+        Scroll through this whimsical world of floating islands — each one a guide to building something deeply personal, beautifully crafted, and filled with love.
+      </p>
+    </div>
+
+    <!-- Decorative floating miniatures -->
+    <div class="hero-scene" aria-hidden="true">
+      <div class="hero-float-obj hfo-1">📸</div>
+      <div class="hero-float-obj hfo-2">💌</div>
+      <div class="hero-float-obj hfo-3">🌍</div>
+      <div class="hero-float-obj hfo-4">🎵</div>
+      <div class="hero-float-obj hfo-5">⏳</div>
+    </div>
+
+    <div class="hero-scroll-hint reveal reveal-delay-3">
+      <span>Scroll to explore</span>
+      <div class="arrow"></div>
+    </div>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════
+       ISLAND 1 — FEATURE IDEAS ISLAND
+       ═══════════════════════════════════════════ -->
+  <section class="section" id="features">
+    <div class="reveal">
+      <span class="section-label"><span class="emoji">🏝️</span> Island One</span>
+      <h2 class="section-title">Feature Ideas Island</h2>
+      <p class="section-subtitle">The central blueprint — charming miniatures of every feature</p>
+    </div>
+
+    <div class="island-wrapper">
+      <div class="island island--peach island--flat reveal reveal-delay-1">
+        <div class="features-grid">
+
+          <!-- Feature 1: Animated Photo Gallery Cube -->
+          <article class="feature-card reveal reveal-delay-1" id="feature-photo-gallery">
+            <div class="feature-icon feature-icon--peach">
+              <div class="photo-cube-container">
+                <div class="photo-cube">
+                  <div class="face face--front">📸</div>
+                  <div class="face face--back">🌅</div>
+                  <div class="face face--left">🌸</div>
+                  <div class="face face--right">🎉</div>
+                  <div class="face face--top">💫</div>
+                  <div class="face face--bottom">🤍</div>
+                </div>
+              </div>
+            </div>
+            <h3>Photo Gallery Cube</h3>
+            <p>A spinning 3D cube with your favorite photos on each face. Hover to pause, click to enlarge. Because your memories deserve more than a flat grid.</p>
+          </article>
+
+          <!-- Feature 2: Relationship Timeline -->
+          <article class="feature-card reveal reveal-delay-2" id="feature-timeline">
+            <div class="feature-icon feature-icon--golden">
+              <div class="feature-icon-inner">
+                <div class="hourglass">
+                  <div class="hourglass-top"></div>
+                  <div class="hourglass-middle"></div>
+                  <div class="hourglass-bottom"></div>
+                </div>
+              </div>
+            </div>
+            <h3>Relationship Timeline</h3>
+            <p>A glowing hourglass that fills as you scroll — each grain of sand a cherished milestone in your story together.</p>
+          </article>
+
+          <!-- Feature 3: Open When Letters -->
+          <article class="feature-card reveal reveal-delay-3" id="feature-letters">
+            <div class="feature-icon feature-icon--sage">
+              <div class="feature-icon-inner">💌</div>
+            </div>
+            <h3>"Open When" Letters</h3>
+            <p>A stack of miniature sealed envelopes with wax seals. Each opens only when she needs it: "Open When You Miss Me," "Open When You Can't Sleep."</p>
+          </article>
+
+          <!-- Feature 4: Love Notes Wall -->
+          <article class="feature-card reveal reveal-delay-4" id="feature-notes">
+            <div class="feature-icon feature-icon--blush">
+              <div class="feature-icon-inner">🗒️</div>
+            </div>
+            <h3>Love Notes Wall</h3>
+            <p>Floating sticky notes in 3D space — tiny affirmations and inside jokes that drift gently across the screen. Add new ones over time.</p>
+          </article>
+
+          <!-- Feature 5: Shared Playlist -->
+          <article class="feature-card reveal reveal-delay-5" id="feature-playlist">
+            <div class="feature-icon feature-icon--lavender">
+              <div class="feature-icon-inner">🎵</div>
+            </div>
+            <h3>Shared Playlist</h3>
+            <p>A 3D vinyl record spinning on a miniature turntable. Each song is one that defines a moment, a mood, or a memory you share.</p>
+          </article>
+
+          <!-- Feature 6: Dream Map -->
+          <article class="feature-card reveal reveal-delay-6" id="feature-dreammap">
+            <div class="feature-icon feature-icon--peach">
+              <div class="feature-icon-inner">🌍</div>
+            </div>
+            <h3>Dream Map</h3>
+            <p>A glowing 3D globe with softly pulsing pins — future adventures you'll go on together. A visual promise of "we'll get there."</p>
+          </article>
+
+          <!-- Feature 7: Countdown Timer -->
+          <article class="feature-card reveal" id="feature-countdown">
+            <div class="feature-icon feature-icon--golden">
+              <div class="feature-icon-inner">⏳</div>
+            </div>
+            <h3>Countdown Timer</h3>
+            <p>An animated flip-clock counting down to your next special date. Because anticipation is half the magic.</p>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Bridge ── -->
+  <div class="bridge" aria-hidden="true">
+    <div class="bridge-line"></div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       ISLAND 2 — TECH STACK WORKSHOP
+       ═══════════════════════════════════════════ -->
+  <section class="section" id="workshop">
+    <div class="reveal">
+      <span class="section-label"><span class="emoji">🔧</span> Island Two</span>
+      <h2 class="section-title">The Tech Stack Workshop</h2>
+      <p class="section-subtitle">A whimsical open-air workbench of friendly, glowing tools</p>
+    </div>
+
+    <div class="island-wrapper">
+      <div class="island island--sage island--flat reveal reveal-delay-1">
+
+        <p class="workbench-label reveal reveal-delay-2">Pick up a tool to learn more</p>
+
+        <div class="workshop-grid">
+
+          <!-- Tool 1: HTML5 -->
+          <div class="tool-card reveal reveal-delay-1" id="tool-html">
+            <div class="tool-icon tool-icon--html">📜</div>
+            <h3>HTML5</h3>
+            <span class="tool-role">The Blueprint</span>
+            <div class="tool-tooltip">
+              Think of HTML as the architectural blueprint scroll — it lays out every room, wall, and window of your website. Everything starts here.
+            </div>
+          </div>
+
+          <!-- Tool 2: CSS3 -->
+          <div class="tool-card reveal reveal-delay-2" id="tool-css">
+            <div class="tool-icon tool-icon--css">🎨</div>
+            <h3>CSS3</h3>
+            <span class="tool-role">The Paint Jars</span>
+            <div class="tool-tooltip">
+              These glowing paint jars hold every color, texture, and shadow. Mix them together with custom properties — like snapping colorful bricks into your scene!
+            </div>
+          </div>
+
+          <!-- Tool 3: JavaScript -->
+          <div class="tool-card reveal reveal-delay-3" id="tool-js">
+            <div class="tool-icon tool-icon--js">⚙️</div>
+            <h3>JavaScript</h3>
+            <span class="tool-role">The Gear Assembly</span>
+            <div class="tool-tooltip">
+              The friendly mechanical gears that make everything move and respond. Clicks, scrolls, animations — JS brings the magic to life.
+            </div>
+          </div>
+
+          <!-- Tool 4: Google Fonts -->
+          <div class="tool-card reveal reveal-delay-4" id="tool-fonts">
+            <div class="tool-icon tool-icon--fonts">🔤</div>
+            <h3>Google Fonts</h3>
+            <span class="tool-role">Letter Blocks</span>
+            <div class="tool-tooltip">
+              Stacked like beautiful building blocks — each typeface adds personality. Playfair for elegance, Outfit for clarity, Dancing Script for warmth.
+            </div>
+          </div>
+
+          <!-- Tool 5: GitHub Pages -->
+          <div class="tool-card reveal reveal-delay-5" id="tool-hosting">
+            <div class="tool-icon tool-icon--hosting">🚀</div>
+            <h3>GitHub Pages</h3>
+            <span class="tool-role">The Launchpad</span>
+            <div class="tool-tooltip">
+              A miniature rocket launchpad! Push your code, and GitHub Pages sends it soaring to a live URL — free, fast, and simple.
+            </div>
+          </div>
+
+          <!-- Tool 6: LocalStorage -->
+          <div class="tool-card reveal reveal-delay-6" id="tool-storage">
+            <div class="tool-icon tool-icon--storage">🗝️</div>
+            <h3>LocalStorage</h3>
+            <span class="tool-role">Treasure Chest</span>
+            <div class="tool-tooltip">
+              A little treasure chest that remembers things between visits — which letters she's opened, her last scroll position, saved preferences.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Bridge ── -->
+  <div class="bridge" aria-hidden="true">
+    <div class="bridge-line"></div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       ISLAND 3 — PHASE DEVELOPMENT PIPELINE
+       ═══════════════════════════════════════════ -->
+  <section class="section" id="pipeline">
+    <div class="reveal">
+      <span class="section-label"><span class="emoji">🛤️</span> Island Three</span>
+      <h2 class="section-title">The Development Roadmap</h2>
+      <p class="section-subtitle">A winding pathway of milestones — from foundation to flourish</p>
+    </div>
+
+    <div class="island-wrapper">
+      <div class="island island--lavender island--flat reveal reveal-delay-1">
+        <div class="pipeline">
+          <div class="pipeline-path">
+
+            <!-- Phase 1: MVP -->
+            <div class="phase phase--mvp reveal reveal-delay-1">
+              <div class="phase-header">
+                <div class="phase-number">1</div>
+                <div>
+                  <h3 class="phase-title">Foundation Stones</h3>
+                  <span class="phase-subtitle">The MVP — clean, solid, essential</span>
+                </div>
+                <span class="phase-progress phase-progress--mvp">🪨 Core</span>
+              </div>
+
+              <ul class="milestone-list">
+                <li class="milestone milestone--stone reveal reveal-delay-2">
+                  <div class="milestone-icon">🏠</div>
+                  <div class="milestone-content">
+                    <h4>Hero Welcome Section</h4>
+                    <p>Her name in glowing text, an animated greeting, and the warm feeling of arriving somewhere made just for her.</p>
+                  </div>
+                </li>
+                <li class="milestone milestone--stone reveal reveal-delay-3">
+                  <div class="milestone-icon">📸</div>
+                  <div class="milestone-content">
+                    <h4>Photo Gallery Cube</h4>
+                    <p>A rotating 3D cube showcasing your favorite shared moments. The visual centerpiece of the experience.</p>
+                  </div>
+                </li>
+                <li class="milestone milestone--stone reveal reveal-delay-4">
+                  <div class="milestone-icon">📅</div>
+                  <div class="milestone-content">
+                    <h4>Relationship Timeline</h4>
+                    <p>Scroll-driven journey through your key milestones — with dates, descriptions, and tiny illustrated icons.</p>
+                  </div>
+                </li>
+                <li class="milestone milestone--stone reveal reveal-delay-5">
+                  <div class="milestone-icon">📱</div>
+                  <div class="milestone-content">
+                    <h4>Responsive Layout</h4>
+                    <p>Equally beautiful on her phone, tablet, or laptop. Because she'll probably check it everywhere.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Phase 2: Enhancements -->
+            <div class="phase phase--enhance reveal">
+              <div class="phase-header">
+                <div class="phase-number">2</div>
+                <div>
+                  <h3 class="phase-title">Decorative Arches</h3>
+                  <span class="phase-subtitle">Enhancements — the details that make it unforgettable</span>
+                </div>
+                <span class="phase-progress phase-progress--enhance">🏛️ Polish</span>
+              </div>
+
+              <ul class="milestone-list">
+                <li class="milestone milestone--arch reveal reveal-delay-2">
+                  <div class="milestone-icon">💌</div>
+                  <div class="milestone-content">
+                    <h4>"Open When" Letter System</h4>
+                    <p>Interactive sealed envelopes that expand with heartfelt notes — each with a wax seal and handwritten feel.</p>
+                  </div>
+                </li>
+                <li class="milestone milestone--arch reveal reveal-delay-3">
+                  <div class="milestone-icon">🎶</div>
+                  <div class="milestone-content">
+                    <h4>Background Music Player</h4>
+                    <p>A subtle, opt-in playlist that plays "your songs." Volume control and a visualizer add polish.</p>
+                  </div>
+                </li>
+                <li class="milestone milestone--arch reveal reveal-delay-4">
+                  <div class="milestone-icon">✨</div>
+                  <div class="milestone-content">
+                    <h4>Particle Effects</h4>
+                    <p>Floating hearts, stars, and petals — a gentle ambient layer that makes the whole site feel alive and magical.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Bridge ── -->
+  <div class="bridge" aria-hidden="true">
+    <div class="bridge-line"></div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       ISLAND 4 — ETHICS & UX GREENHOUSE
+       ═══════════════════════════════════════════ -->
+  <section class="section" id="greenhouse">
+    <div class="reveal">
+      <span class="section-label"><span class="emoji">🌿</span> Island Four</span>
+      <h2 class="section-title">The Ethics &amp; UX Greenhouse</h2>
+      <p class="section-subtitle">A peaceful sanctuary of care, safety, and thoughtful design</p>
+    </div>
+
+    <div class="island-wrapper">
+      <div class="island island--sage island--flat reveal reveal-delay-1">
+        <div class="greenhouse-grid">
+
+          <!-- Privacy Dome -->
+          <div class="greenhouse-card reveal reveal-delay-1" id="greenhouse-privacy">
+            <div class="dome-container">
+              <div class="dome"></div>
+              <div class="dome-content">🔐</div>
+            </div>
+            <h3>Privacy Dome</h3>
+            <p>A glowing, translucent dome descends over your personal content — symbolizing a gentle password gate. A simple JS prompt keeps casual visitors out, while your words remain safe and intimate within.</p>
+            <div class="speech-bubbles">
+              <div class="speech-bubble">Protected with a password only she knows</div>
+              <div class="speech-bubble">No data leaves the browser — fully local</div>
+            </div>
+          </div>
+
+          <!-- Design: Color & Fonts -->
+          <div class="greenhouse-card reveal reveal-delay-2" id="greenhouse-design">
+            <div class="plant-icon plant-icon--peach">🎨</div>
+            <h3>Design Palette</h3>
+            <p>Colors and fonts chosen like combining glowing material textures — soft pastel felts, glossy accents, and warm stone. Each combination tested for harmony and warmth.</p>
+            <div class="swatch-row">
+              <div class="swatch" style="background: var(--cream);" data-label="Cream"></div>
+              <div class="swatch" style="background: var(--peach);" data-label="Peach"></div>
+              <div class="swatch" style="background: var(--blush);" data-label="Blush"></div>
+              <div class="swatch" style="background: var(--sage);" data-label="Sage"></div>
+              <div class="swatch" style="background: var(--lavender);" data-label="Lavender"></div>
+              <div class="swatch" style="background: var(--golden);" data-label="Golden"></div>
+            </div>
+            <div style="margin-top: 1rem;">
+              <p style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 0.25rem; color: var(--text-dark);">Playfair Display — Elegance</p>
+              <p style="font-family: var(--font-body); font-size: 0.95rem; margin-bottom: 0.25rem;">Outfit — Clean & Friendly</p>
+              <p style="font-family: var(--font-handwritten); font-size: 1.1rem; color: var(--blush);">Dancing Script — Personal & Warm</p>
+            </div>
+          </div>
+
+          <!-- Accessibility -->
+          <div class="greenhouse-card reveal reveal-delay-3" id="greenhouse-a11y">
+            <div class="plant-icon plant-icon--sage">♿</div>
+            <h3>Accessibility Bubbles</h3>
+            <p>Friendly speech bubbles rise from miniature characters — reminding us that every image needs alt text, every action needs a clear label, and every person deserves to feel the love.</p>
+            <div class="speech-bubbles">
+              <div class="speech-bubble">🖼️ Every photo includes descriptive alt text</div>
+              <div class="speech-bubble">🔤 Fonts are 16px+ with 1.5+ line height for easy reading</div>
+              <div class="speech-bubble">⌨️ All interactive elements are keyboard-accessible</div>
+            </div>
+          </div>
+
+          <!-- Readability -->
+          <div class="greenhouse-card reveal reveal-delay-4" id="greenhouse-readability">
+            <div class="plant-icon plant-icon--lavender">📖</div>
+            <h3>Readability Garden</h3>
+            <p>Text grows like well-tended plants — spaced, breathing, never crowded. Maximum width constraints ensure comfortable reading on any screen size.</p>
+            <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+              <div style="padding: 0.6rem 1rem; background: var(--cream); border-radius: var(--radius-sm); font-size: 0.85rem; max-width: 280px;">
+                <strong>Comfortable:</strong> Lines ≤ 65 characters wide
+              </div>
+              <div style="padding: 0.6rem 1rem; background: var(--sage-light); border-radius: var(--radius-sm); font-size: 0.85rem; max-width: 280px;">
+                <strong>Breathing:</strong> 1.7 line-height for body text
+              </div>
+              <div style="padding: 0.6rem 1rem; background: var(--lavender-light); border-radius: var(--radius-sm); font-size: 0.85rem; max-width: 280px;">
+                <strong>Contrast:</strong> WCAG AA compliant color pairs
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Bridge ── -->
+  <div class="bridge" aria-hidden="true">
+    <div class="bridge-line"></div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       ISLAND 5 — CONTENT FOUNTAIN
+       ═══════════════════════════════════════════ -->
+  <section class="section" id="fountain">
+    <div class="reveal">
+      <span class="section-label"><span class="emoji">⛲</span> Island Five</span>
+      <h2 class="section-title">The Content Fountain</h2>
+      <p class="section-subtitle">A wishing well of words — text that flows with gentle sincerity</p>
+    </div>
+
+    <div class="island-wrapper">
+      <div class="island island--blush island--flat reveal reveal-delay-1">
+
+        <!-- Fountain Visual -->
+        <div class="fountain-container reveal reveal-delay-2">
+          <div class="fountain">
+            <div class="fountain-base">
+              <span class="fountain-emoji">⛲</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-clouds">
+
+          <!-- Welcome Message -->
+          <div class="text-cloud text-cloud--welcome reveal reveal-delay-2" id="content-welcome">
+            <span class="text-cloud-label text-cloud-label--welcome">💌 Welcome Message</span>
+            <blockquote>
+              "Hey you. Yes, you — the one who makes ordinary days feel like little adventures. Welcome to a tiny corner of the internet that's just for us."
+            </blockquote>
+            <p style="font-size: var(--fs-small); color: var(--text-light); font-style: italic;">
+              ↑ Gentle, direct, and addressed to her — not about her. This sets the intimate tone immediately.
+            </p>
+          </div>
+
+          <!-- Timeline Headings -->
+          <div class="text-cloud text-cloud--timeline reveal reveal-delay-3" id="content-timeline">
+            <span class="text-cloud-label text-cloud-label--timeline">📅 Timeline Headings</span>
+            <p style="margin-bottom: 0.75rem; color: var(--text-medium);">Each heading should feel like a chapter title in your shared story:</p>
+            <div class="timeline-headings">
+              <div class="timeline-heading">
+                <div class="dot"></div>
+                <span>"The Day Everything Changed"</span>
+              </div>
+              <div class="timeline-heading">
+                <div class="dot"></div>
+                <span>"When You Laughed So Hard You Snorted"</span>
+              </div>
+              <div class="timeline-heading">
+                <div class="dot"></div>
+                <span>"That Rainy Afternoon We Didn't Want to End"</span>
+              </div>
+              <div class="timeline-heading">
+                <div class="dot"></div>
+                <span>"The First Time You Stole My Hoodie"</span>
+              </div>
+              <div class="timeline-heading">
+                <div class="dot"></div>
+                <span>"Three Words, That One Evening"</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Open When Letters -->
+          <div class="text-cloud text-cloud--letters reveal reveal-delay-4" id="content-letters">
+            <span class="text-cloud-label text-cloud-label--letters">💌 "Open When" Note Examples</span>
+            <p style="margin-bottom: 0.75rem; color: var(--text-medium);">Tap each envelope to reveal its contents:</p>
+
+            <div class="letter-stack">
+
+              <div class="letter" id="letter-miss">
+                <div class="letter-header">
+                  <div class="letter-seal letter-seal--blush">💗</div>
+                  <span class="letter-title">Open When You Miss Me</span>
+                  <span class="letter-toggle">▼</span>
+                </div>
+                <div class="letter-body">
+                  <p>Close your eyes. Take a deep breath. Now remember that time we stayed up way too late talking about absolutely nothing — and it was somehow the best conversation ever? I'm right there, in every one of those moments. Always.</p>
+                </div>
+              </div>
+
+              <div class="letter" id="letter-smile">
+                <div class="letter-header">
+                  <div class="letter-seal letter-seal--sage">😊</div>
+                  <span class="letter-title">Open When You Need a Smile</span>
+                  <span class="letter-toggle">▼</span>
+                </div>
+                <div class="letter-body">
+                  <p>Fun fact: I'm probably thinking about you right now. Actually, that's not a fun fact. That's just a fact. Another fact: your laugh is my favorite sound in any room, any city, any universe.</p>
+                </div>
+              </div>
+
+              <div class="letter" id="letter-sleep">
+                <div class="letter-header">
+                  <div class="letter-seal letter-seal--lavender">🌙</div>
+                  <span class="letter-title">Open When You Can't Sleep</span>
+                  <span class="letter-toggle">▼</span>
+                </div>
+                <div class="letter-body">
+                  <p>Count the reasons I love you instead of sheep. Warning: you'll never fall asleep. But at least you'll fall asleep smiling. And that's the second-best thing to falling asleep next to you.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="reveal">
+      <div class="footer-heart">💕</div>
+      <p class="footer-text">Built with love, for you.</p>
+      <p style="color: var(--text-light); font-size: var(--fs-small); margin-top: 0.5rem;">
+        Every pixel, every word, every floating heart — it's all for you.
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════
+       SCRIPTS
+       ═══════════════════════════════════════════ -->
+  <script src="js/main.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/interactions.js"></script>
+
+  <script>
+    /* ── Nav scroll shadow ── */
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* ── Splash / Password Gate ── */
+    (function () {
+      const SECRET = 'love'; // ← the password
+      const splash  = document.getElementById('splash');
+      const input   = document.getElementById('splash-input');
+      const btn     = document.getElementById('splash-btn');
+      const skip    = document.getElementById('splash-skip');
+
+      function unlock() {
+        splash.classList.add('hidden');
+        setTimeout(() => { splash.style.display = 'none'; }, 900);
+      }
+
+      function tryUnlock() {
+        if (input.value.trim().toLowerCase() === SECRET) {
+          unlock();
+        } else {
+          input.classList.remove('shake');
+          void input.offsetWidth; // reflow to restart animation
+          input.classList.add('shake');
+          input.value = '';
+          input.focus();
+        }
+      }
+
+      btn.addEventListener('click', tryUnlock);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+      skip.addEventListener('click', unlock);
+      skip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') unlock(); });
+
+      // Auto-focus input
+      setTimeout(() => input.focus(), 300);
+    })();
+
+    /* ── Scroll-spy side dots ── */
+    (function () {
+      const dots    = document.querySelectorAll('.side-dot');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = ['hero','features','workshop','pipeline','greenhouse','fountain']
+        .map(id => document.getElementById(id)).filter(Boolean);
+
+      function onScroll() {
+        const mid = window.innerHeight * 0.45;
+        let active = sections[0];
+
+        sections.forEach(sec => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= mid) active = sec;
+        });
+
+        dots.forEach(d => {
+          d.classList.toggle('active', d.dataset.target === active.id);
+        });
+
+        navLinks.forEach(a => {
+          const href = a.getAttribute('href').replace('#','');
+          a.classList.toggle('active', href === active.id);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      dots.forEach(d => {
+        d.addEventListener('click', () => {
+          document.getElementById(d.dataset.target)
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

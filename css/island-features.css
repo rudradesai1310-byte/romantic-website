@@ -1,0 +1,290 @@
+/* ============================================
+   ISLAND 1 — Feature Ideas Island
+   ============================================ */
+
+/* ── Hero Section ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: var(--space-lg) var(--content-padding);
+}
+
+.hero-title {
+  font-size: var(--fs-hero);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: var(--space-sm);
+  line-height: 1.1;
+}
+
+.hero-title .highlight {
+  background: linear-gradient(135deg, var(--blush), var(--peach));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-family: var(--font-handwritten);
+  font-size: var(--fs-h2);
+  color: var(--blush);
+  margin-bottom: var(--space-md);
+  opacity: 0.9;
+}
+
+.hero-scroll-hint {
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-light);
+  font-size: var(--fs-small);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.hero-scroll-hint .arrow {
+  width: 24px;
+  height: 24px;
+  border-right: 2px solid var(--peach);
+  border-bottom: 2px solid var(--peach);
+  transform: rotate(45deg);
+  animation: bounce-arrow 2s ease-in-out infinite;
+}
+
+@keyframes bounce-arrow {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50%      { transform: rotate(45deg) translateY(6px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+/* ── Feature Cards Grid ── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.feature-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s var(--reveal-ease), box-shadow 0.4s ease;
+  cursor: default;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-object);
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.feature-card:nth-child(1)::before { background: linear-gradient(90deg, var(--peach), var(--blush)); }
+.feature-card:nth-child(2)::before { background: linear-gradient(90deg, var(--blush), var(--lavender)); }
+.feature-card:nth-child(3)::before { background: linear-gradient(90deg, var(--sage), var(--sage-dark)); }
+.feature-card:nth-child(4)::before { background: linear-gradient(90deg, var(--lavender), var(--blush)); }
+.feature-card:nth-child(5)::before { background: linear-gradient(90deg, var(--golden), var(--peach)); }
+.feature-card:nth-child(6)::before { background: linear-gradient(90deg, var(--coral), var(--peach)); }
+.feature-card:nth-child(7)::before { background: linear-gradient(90deg, var(--blush), var(--golden)); }
+
+/* ── 3D Feature Icon ── */
+.feature-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: var(--space-sm);
+  perspective: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-icon-inner {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transform-style: preserve-3d;
+  animation: gentle-rotate 6s ease-in-out infinite;
+  position: relative;
+}
+
+.feature-icon-inner::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--radius-md);
+  opacity: 0.3;
+  z-index: -1;
+}
+
+@keyframes gentle-rotate {
+  0%, 100% { transform: rotateY(0deg) rotateX(0deg); }
+  25%      { transform: rotateY(10deg) rotateX(5deg); }
+  75%      { transform: rotateY(-10deg) rotateX(-5deg); }
+}
+
+.feature-icon--peach .feature-icon-inner {
+  background: linear-gradient(135deg, var(--peach-light), var(--peach));
+  box-shadow: var(--shadow-glow-peach);
+}
+.feature-icon--blush .feature-icon-inner {
+  background: linear-gradient(135deg, var(--blush-light), var(--blush));
+  box-shadow: var(--shadow-glow-blush);
+}
+.feature-icon--sage .feature-icon-inner {
+  background: linear-gradient(135deg, var(--sage-light), var(--sage));
+  box-shadow: var(--shadow-glow-sage);
+}
+.feature-icon--lavender .feature-icon-inner {
+  background: linear-gradient(135deg, var(--lavender-light), var(--lavender));
+  box-shadow: var(--shadow-glow-lavender);
+}
+.feature-icon--golden .feature-icon-inner {
+  background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,215,0,0.5));
+  box-shadow: var(--shadow-glow-golden);
+}
+
+.feature-card h3 {
+  font-size: var(--fs-h3);
+  margin-bottom: var(--space-xs);
+}
+
+.feature-card p {
+  font-size: var(--fs-small);
+  color: var(--text-medium);
+  line-height: 1.6;
+}
+
+/* ── 3D Photo Cube ── */
+.photo-cube-container {
+  perspective: 600px;
+  width: 64px;
+  height: 64px;
+}
+
+.photo-cube {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: spin-cube 10s ease-in-out infinite;
+  position: relative;
+}
+
+.photo-cube .face {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  backface-visibility: visible;
+}
+
+.photo-cube .face--front  { transform: translateZ(32px); background: linear-gradient(135deg, var(--peach-light), var(--peach)); }
+.photo-cube .face--back   { transform: rotateY(180deg) translateZ(32px); background: linear-gradient(135deg, var(--blush-light), var(--blush)); }
+.photo-cube .face--left   { transform: rotateY(-90deg) translateZ(32px); background: linear-gradient(135deg, var(--sage-light), var(--sage)); }
+.photo-cube .face--right  { transform: rotateY(90deg) translateZ(32px); background: linear-gradient(135deg, var(--lavender-light), var(--lavender)); }
+.photo-cube .face--top    { transform: rotateX(90deg) translateZ(32px); background: linear-gradient(135deg, rgba(255,215,0,0.3), var(--peach-light)); }
+.photo-cube .face--bottom { transform: rotateX(-90deg) translateZ(32px); background: linear-gradient(135deg, var(--cream), var(--peach-light)); }
+
+@keyframes spin-cube {
+  0%   { transform: rotateY(0deg)   rotateX(0deg); }
+  25%  { transform: rotateY(90deg)  rotateX(15deg); }
+  50%  { transform: rotateY(180deg) rotateX(0deg); }
+  75%  { transform: rotateY(270deg) rotateX(-15deg); }
+  100% { transform: rotateY(360deg) rotateX(0deg); }
+}
+
+/* ── 3D Hourglass ── */
+.hourglass {
+  width: 40px;
+  height: 60px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hourglass-top, .hourglass-bottom {
+  width: 36px;
+  height: 24px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hourglass-top {
+  background: linear-gradient(to bottom, var(--golden), rgba(255,215,0,0.3));
+  animation: hourglass-drain 3s ease-in-out infinite;
+}
+
+.hourglass-bottom {
+  background: linear-gradient(to top, var(--golden), rgba(255,215,0,0.3));
+  animation: hourglass-fill 3s ease-in-out infinite;
+}
+
+.hourglass-middle {
+  width: 8px;
+  height: 12px;
+  background: var(--golden);
+  opacity: 0.6;
+}
+
+@keyframes hourglass-drain {
+  0%   { transform: scaleY(1); }
+  50%  { transform: scaleY(0.3); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes hourglass-fill {
+  0%   { transform: scaleY(0.3); }
+  50%  { transform: scaleY(1); }
+  100% { transform: scaleY(0.3); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 80vh;
+    padding-top: var(--space-xl);
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .feature-card {
+    padding: var(--space-sm) calc(var(--space-sm) * 1.25);
+  }
+}

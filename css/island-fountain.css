@@ -1,0 +1,290 @@
+/* ============================================
+   ISLAND 5 — Content Fountain
+   ============================================ */
+
+/* ── Fountain Structure ── */
+.fountain-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: var(--space-md);
+  position: relative;
+}
+
+.fountain {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Well base */
+.fountain-base {
+  width: 160px;
+  height: 100px;
+  background: linear-gradient(
+    to bottom,
+    var(--cream),
+    var(--peach-light)
+  );
+  border-radius: 50%;
+  border: 3px solid var(--peach);
+  position: relative;
+  box-shadow:
+    inset 0 -20px 40px rgba(255, 203, 164, 0.3),
+    var(--shadow-object);
+}
+
+.fountain-base::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 60px;
+  background: radial-gradient(
+    ellipse at bottom,
+    rgba(244, 160, 160, 0.3) 0%,
+    transparent 70%
+  );
+  animation: fountain-spray 2s ease-in-out infinite;
+}
+
+@keyframes fountain-spray {
+  0%, 100% { 
+    transform: translateX(-50%) scaleY(1);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: translateX(-50%) scaleY(1.3);
+    opacity: 1;
+  }
+}
+
+.fountain-emoji {
+  font-size: 3rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+/* ── Floating Text Clouds ── */
+.text-clouds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  margin-top: var(--space-lg);
+}
+
+.text-cloud {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s var(--reveal-ease);
+}
+
+.text-cloud:hover {
+  transform: translateY(-4px);
+}
+
+.text-cloud::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+}
+
+.text-cloud--welcome::before {
+  background: linear-gradient(135deg, rgba(255,203,164,0.08) 0%, transparent 50%);
+}
+
+.text-cloud--timeline::before {
+  background: linear-gradient(135deg, rgba(244,160,160,0.08) 0%, transparent 50%);
+}
+
+.text-cloud--letters::before {
+  background: linear-gradient(135deg, rgba(181,201,154,0.08) 0%, transparent 50%);
+}
+
+.text-cloud-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  margin-bottom: var(--space-sm);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.text-cloud-label--welcome { background: var(--peach-light); }
+.text-cloud-label--timeline { background: var(--blush-light); }
+.text-cloud-label--letters { background: var(--sage-light); }
+
+.text-cloud blockquote {
+  font-family: var(--font-handwritten);
+  font-size: var(--fs-accent);
+  color: var(--text-dark);
+  line-height: 1.6;
+  padding-left: var(--space-sm);
+  border-left: 3px solid var(--peach);
+  margin-bottom: var(--space-sm);
+}
+
+.text-cloud blockquote:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Open When Letters ── */
+.letter-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.letter {
+  background: linear-gradient(135deg, var(--cream), var(--white));
+  border: 2px solid var(--peach-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform 0.3s var(--reveal-ease), box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.letter:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-object);
+}
+
+.letter-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  position: relative;
+}
+
+.letter-seal {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-circle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.letter-seal--blush   { background: var(--blush-light); }
+.letter-seal--sage    { background: var(--sage-light); }
+.letter-seal--lavender { background: var(--lavender-light); }
+
+.letter-title {
+  font-family: var(--font-handwritten);
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.letter-toggle {
+  margin-left: auto;
+  font-size: 1rem;
+  transition: transform 0.3s ease;
+  color: var(--text-light);
+}
+
+.letter.open .letter-toggle {
+  transform: rotate(180deg);
+}
+
+.letter-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--reveal-ease), padding 0.3s ease;
+  padding: 0 1.1rem;
+}
+
+.letter.open .letter-body {
+  max-height: 200px;
+  padding: 0 1.1rem 1.1rem;
+}
+
+.letter-body p {
+  font-family: var(--font-handwritten);
+  font-size: var(--fs-body);
+  color: var(--text-medium);
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* ── Timeline Headings ── */
+.timeline-headings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.timeline-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--cream);
+  border-radius: var(--radius-md);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.timeline-heading:hover {
+  transform: translateX(6px);
+  background: var(--blush-light);
+}
+
+.timeline-heading .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-circle);
+  flex-shrink: 0;
+}
+
+.timeline-heading:nth-child(1) .dot { background: var(--peach); }
+.timeline-heading:nth-child(2) .dot { background: var(--blush); }
+.timeline-heading:nth-child(3) .dot { background: var(--lavender); }
+.timeline-heading:nth-child(4) .dot { background: var(--sage); }
+.timeline-heading:nth-child(5) .dot { background: var(--golden); }
+
+.timeline-heading span {
+  font-family: var(--font-handwritten);
+  font-size: 1.05rem;
+  color: var(--text-dark);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .fountain {
+    width: 160px;
+    height: 160px;
+  }
+
+  .fountain-base {
+    width: 130px;
+    height: 80px;
+  }
+
+  .text-cloud {
+    padding: var(--space-sm) calc(var(--space-sm) * 1.25);
+  }
+}
